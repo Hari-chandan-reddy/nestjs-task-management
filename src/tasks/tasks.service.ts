@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { Task, TaskStatus } from './tasks.model.js';
 import {v4 as uuid} from 'uuid';
 import { CreateTaskDto } from './dto/create-task.dto.js';
@@ -27,8 +27,14 @@ export class TasksService {
         return tasks;
     }
 
-    getTaskById(id: string): Task | undefined {
-        return this.tasks.find(task => task.id === id);
+    getTaskById(id: string): Task {
+        const found =  this.tasks.find(task => task.id === id);
+
+        if (!found) {
+            throw new NotFoundException(`Task with ID "${id}" not found`);
+        }
+
+        return found;
     }
 
     createTask(createTaskDto: CreateTaskDto): Task {
@@ -48,10 +54,8 @@ export class TasksService {
     
 
     deleteTask(id: string): void {
-        const index = this.tasks.findIndex(task => task.id === id);
-        if (index !== -1) {
-            this.tasks.splice(index, 1);
-        }
+        const found = this.getTaskById(id);
+        this.tasks = this.tasks.filter(task => task.id !== found.id);
     }
 
     updateTaskStatus(id: string, status: TaskStatus): Task | undefined {
