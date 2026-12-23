@@ -7,66 +7,66 @@ import { UpdateTaskStatusDTO } from './dto/update-task-status.dto.js';
 
 @Controller('tasks')
 export class TasksController {
-    // private taskService: TasksService;
+    // // private taskService: TasksService;
 
-    // constructor(taskService: TasksService) {
-    //     this.taskService = taskService;
-    // }
+    // // constructor(taskService: TasksService) {
+    // //     this.taskService = taskService;
+    // // }
 
-    //       or
+    // //       or
 
     constructor(private taskService: TasksService) { }
 
+    // // @Get()
+    // // getAllTasks(): Task[] {
+    // //     return this.taskService.getAllTasks();
+    // // }
+
     // @Get()
-    // getAllTasks(): Task[] {
-    //     return this.taskService.getAllTasks();
+    // getTasks(@Query() filterDto: GetTaskFilterDto): Task[] | undefined {
+    //     if (Object.keys(filterDto).length) {
+    //         return this.taskService.getTasksWithFilters(filterDto);
+    //     } else {
+    //         return this.taskService.getAllTasks();
+    //     }
     // }
 
-    @Get()
-    getTasks(@Query() filterDto: GetTaskFilterDto): Task[] | undefined {
-        if (Object.keys(filterDto).length) {
-            return this.taskService.getTasksWithFilters(filterDto);
-        } else {
-            return this.taskService.getAllTasks();
-        }
-    }
 
-
-    @Get('/:id')
-    getTaskById(@Param('id') id: string): Task | undefined {
-        return this.taskService.getTaskById(id);
-    }
-
-    // @Post()
-    // createTask(@Body() body) {
-    //     console.log('body', body);
+    // @Get('/:id')
+    // getTaskById(@Param('id') id: string): Task | undefined {
+    //     return this.taskService.getTaskById(id);
     // }
 
+    // // @Post()
+    // // createTask(@Body() body) {
+    // //     console.log('body', body);
+    // // }
+
+    // // @Post()
+    // // createTask(@Body('title') title: string, @Body('description') description: string) {
+    // //     // console.log('title', title);
+    // //     // console.log('description', description);
+    // //     return this.taskService.createTask(title, description);
+    // // }
+
     // @Post()
-    // createTask(@Body('title') title: string, @Body('description') description: string) {
+    // createTask(@Body() createTaskDto: CreateTaskDto) {
     //     // console.log('title', title);
     //     // console.log('description', description);
-    //     return this.taskService.createTask(title, description);
+    //     return this.taskService.createTask(createTaskDto);
     // }
 
-    @Post()
-    createTask(@Body() createTaskDto: CreateTaskDto) {
-        // console.log('title', title);
-        // console.log('description', description);
-        return this.taskService.createTask(createTaskDto);
-    }
-
-    @Delete('/:id')
-    deleteTask(@Param('id') id: string) {
-        this.taskService.deleteTask(id);
-    }
+    // @Delete('/:id')
+    // deleteTask(@Param('id') id: string) {
+    //     this.taskService.deleteTask(id);
+    // }
     
-    @Patch('/:id/status')
-    updateTaskStatus(
-        @Param('id') id: string, 
-        @Body() updateTaskStatusDto: UpdateTaskStatusDTO
-    ): Task | undefined {
-        const { status } = updateTaskStatusDto;
-        return this.taskService.updateTaskStatus(id, status);
-    }
+    // @Patch('/:id/status')
+    // updateTaskStatus(
+    //     @Param('id') id: string, 
+    //     @Body() updateTaskStatusDto: UpdateTaskStatusDTO
+    // ): Task | undefined {
+    //     const { status } = updateTaskStatusDto;
+    //     return this.taskService.updateTaskStatus(id, status);
+    // }
 }
