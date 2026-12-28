@@ -1,5 +1,5 @@
 import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
-import { TaskStatus } from "./tasks.model.js";
+import { TaskStatus } from "./task-status.enum.js";
 
 @Entity()
 export class TaskEntity {

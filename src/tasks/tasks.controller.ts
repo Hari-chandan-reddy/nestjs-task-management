@@ -1,9 +1,10 @@
 import { Controller, Get, Post, Body, Param, Delete, Patch, Query } from '@nestjs/common';
 import { TasksService } from './tasks.service.js';
-import { Task, TaskStatus } from './tasks.model.js';
+import { TaskStatus } from './task-status.enum.js';
 import { CreateTaskDto } from './dto/create-task.dto.js';
 import { GetTaskFilterDto } from './dto/get-task-filter.dto.js';
 import { UpdateTaskStatusDTO } from './dto/update-task-status.dto.js';
+import { TaskEntity } from './task.entity.js';
 
 @Controller('tasks')
 export class TasksController {
@@ -37,6 +38,11 @@ export class TasksController {
     //     return this.taskService.getTaskById(id);
     // }
 
+    @Get('/:id')
+    getTaskById(@Param('id') id: string): Promise<TaskEntity> {
+        return this.taskService.getTaskById(id);
+    }
+
     // // @Post()
     // // createTask(@Body() body) {
     // //     console.log('body', body);
@@ -49,12 +55,12 @@ export class TasksController {
     // //     return this.taskService.createTask(title, description);
     // // }
 
-    // @Post()
-    // createTask(@Body() createTaskDto: CreateTaskDto) {
-    //     // console.log('title', title);
-    //     // console.log('description', description);
-    //     return this.taskService.createTask(createTaskDto);
-    // }
+    @Post()
+    createTask(@Body() createTaskDto: CreateTaskDto): Promise<TaskEntity> {
+        // console.log('title', title);
+        // console.log('description', description);
+        return this.taskService.createTask(createTaskDto);
+    }
 
     // @Delete('/:id')
     // deleteTask(@Param('id') id: string) {

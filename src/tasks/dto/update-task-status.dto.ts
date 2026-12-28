@@ -1,5 +1,5 @@
 import { IsEnum } from "class-validator";
-import { TaskStatus } from "../tasks.model.js";
+import { TaskStatus } from "../task-status.enum.js";
 
 export class UpdateTaskStatusDTO {
     @IsEnum(TaskStatus)

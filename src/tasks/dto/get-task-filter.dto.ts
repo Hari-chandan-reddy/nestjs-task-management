@@ -1,5 +1,5 @@
 import { IsEnum, IsOptional, IsString } from "class-validator";
-import { TaskStatus } from "../tasks.model.js";
+import { TaskStatus } from "../task-status.enum.js";
 
 export class GetTaskFilterDto {
     @IsOptional()
