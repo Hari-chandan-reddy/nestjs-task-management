@@ -38,4 +38,21 @@ export class TaskRepository  {
             throw new NotFoundException(`Task with ID "${id}" not found`);
         }
     }
+
+    // async updateTaskStatus(id: string, status: TaskStatus): Promise<TaskEntity> {
+    //     const result = await this.repository.update({id: id}, {status: status});
+    //     if (result.affected === 0) {
+    //         throw new NotFoundException(`Task with ID "${id}" not found`);
+    //     }
+    //     return this.findOneById(id);
+    // }
+
+    async updateTaskStatus(id: string, status: TaskStatus): Promise<TaskEntity> {
+        const result = await this.findOneById(id);
+
+        result.status = status;
+        await this.repository.save(result);
+
+        return result;
+    }
 }

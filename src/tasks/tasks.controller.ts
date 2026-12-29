@@ -67,12 +67,12 @@ export class TasksController {
         return this.taskService.deleteTask(id);
     }
     
-    // @Patch('/:id/status')
-    // updateTaskStatus(
-    //     @Param('id') id: string, 
-    //     @Body() updateTaskStatusDto: UpdateTaskStatusDTO
-    // ): Task | undefined {
-    //     const { status } = updateTaskStatusDto;
-    //     return this.taskService.updateTaskStatus(id, status);
-    // }
+    @Patch('/:id/status')
+    updateTaskStatus(
+        @Param('id') id: string, 
+        @Body() updateTaskStatusDto: UpdateTaskStatusDTO
+    ): Promise<TaskEntity> {
+        const { status } = updateTaskStatusDto;
+        return this.taskService.updateTaskStatus(id, status);
+    }
 }

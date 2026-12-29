@@ -43,11 +43,7 @@ export class TasksService {
         return this.taskRepository.deleteTaskById(id);
     }
 
-    // updateTaskStatus(id: string, status: TaskStatus): Task | undefined {
-    //     const task = this.getTaskById(id);
-    //     if (task) {
-    //         task.status = status;
-    //     }
-    //     return task;
-    // }
+    updateTaskStatus(id: string, status: TaskStatus): Promise<TaskEntity> {
+        return this.taskRepository.updateTaskStatus(id, status);
+    }
 }
