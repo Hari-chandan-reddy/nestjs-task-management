@@ -39,10 +39,9 @@ export class TasksService {
     }
     
 
-    // deleteTask(id: string): void {
-    //     const found = this.getTaskById(id);
-    //     this.tasks = this.tasks.filter(task => task.id !== found.id);
-    // }
+    deleteTask(id: string): Promise<void> {
+        return this.taskRepository.deleteTaskById(id);
+    }
 
     // updateTaskStatus(id: string, status: TaskStatus): Task | undefined {
     //     const task = this.getTaskById(id);
