@@ -32,6 +32,11 @@ export class TasksController {
     //     }
     // }
 
+    @Get()
+    getTasks(@Query() filterDto: GetTaskFilterDto): Promise<TaskEntity[]> {
+        return this.taskService.getTasks(filterDto);
+    }
+
 
     // @Get('/:id')
     // getTaskById(@Param('id') id: string): Task | undefined {
