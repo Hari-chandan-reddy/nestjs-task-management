@@ -1,7 +1,7 @@
 import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
 import { UserEntity } from "./user.entity.js";
-import { Injectable } from "@nestjs/common";
+import { ConflictException, Injectable, InternalServerErrorException } from "@nestjs/common";
 import { AuthCredentialsDto } from "./dto/auth-credentials.dto.js";
 
 @Injectable()
@@ -16,6 +16,18 @@ export class UserRepository {
 
         const user = this.repository.create({ username, password });
 
-        await this.repository.save(user);
+        try {
+            await this.repository.save(user);
+        } catch(error) {
+            // if (error && typeof error === "object" && "code" in error) {
+            //     console.log(error.code);
+            // }
+
+            if (typeof error === "object" && error !== null && "code" in error && error.code === '23505') { // Duplicate username error code for PostgreSQL
+                throw new ConflictException('Username already exists');
+            } else {
+                throw new InternalServerErrorException();
+            }
+        }
     }
 }
