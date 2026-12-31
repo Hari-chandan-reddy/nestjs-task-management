@@ -3,6 +3,7 @@ import { Repository } from "typeorm";
 import { UserEntity } from "./user.entity.js";
 import { ConflictException, Injectable, InternalServerErrorException } from "@nestjs/common";
 import { AuthCredentialsDto } from "./dto/auth-credentials.dto.js";
+import * as bcrypt from "bcrypt";
 
 @Injectable()
 export class UserRepository {
@@ -14,7 +15,13 @@ export class UserRepository {
     async createUser(authCredentialsDto: AuthCredentialsDto): Promise<void> {
         const { username, password } = authCredentialsDto;
 
-        const user = this.repository.create({ username, password });
+        const salt = await bcrypt.genSalt();
+        const hashedPassword = await bcrypt.hash(password, salt);
+
+        // console.log('salt', salt);
+        // console.log('hashedPassword', hashedPassword);
+
+        const user = this.repository.create({ username, password: hashedPassword });
 
         try {
             await this.repository.save(user);
